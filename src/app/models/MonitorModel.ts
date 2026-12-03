@@ -1,12 +1,10 @@
 export class MonitorModel {
-
-    constructor(
-        private id: number,
-        private name: string,
-        private email: string,
-        private phone: string,
-        private photo?: string
-    ) {}
-
+  constructor(
+    public id: number,
+    public name: string,
+    public email: string,
+    public phone: string,
+    public photo?: string
+  ) {}
 
 }
