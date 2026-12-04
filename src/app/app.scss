@@ -1,0 +1,12 @@
+.contenedor-principal {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.zona-central {
+    flex: 1;
+    overflow-y: auto;
+    background-color: #f5f5f5;
+}
