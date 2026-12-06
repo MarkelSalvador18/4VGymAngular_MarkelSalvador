@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { ActivitiyTypeModel } from '../models/ActivityTypeModel';
 import { ActivityModel } from '../models/AcitivityModel';
 import { MonitorService } from './monitor-service';
@@ -63,5 +63,9 @@ export class ActividadesService {
 
     borrarMonitor(monitorId: number) {
         return this.monitor.eliminarMonitor(monitorId);
+    }
+    borrarActividad(id: number) {
+        this.listaActivity = this.listaActivity
+        .filter((act) => act.id !== id);
     }
 }

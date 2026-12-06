@@ -1,0 +1,37 @@
+.caja-calendario {
+  background-color: #ffffff;
+  width: 250px;
+  padding: 8px 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.botones-calendario {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-cancel {
+  flex: 1;
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  padding: 8px 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-apply {
+  flex: 1;
+  background-color: #0066ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 0;
+  font-size: 13px;
+  cursor: pointer;
+}

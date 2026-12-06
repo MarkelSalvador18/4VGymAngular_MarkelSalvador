@@ -1,0 +1,12 @@
+<div class="caja-calendario">
+  <mat-calendar
+    [startAt]="fechaTemporal"
+    [selected]="fechaTemporal"
+    (selectedChange)="fechaTemporal = $event!"
+  />
+
+  <div class="botones-calendario">
+    <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+    <button class="btn-apply" (click)="onApply()">Apply</button>
+  </div>
+</div>

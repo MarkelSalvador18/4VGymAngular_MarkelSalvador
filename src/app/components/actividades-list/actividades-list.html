@@ -1,1 +1,31 @@
-<p>actividades-list works!</p>
+<div class="pagina-actividades">
+ <app-calendario
+ [fechaActiva]="fechaActual"
+ (aplicarFecha)="fechaActual = $event">
+ </app-calendario>
+
+  <div class="agenda">
+    <div class="barra-fecha">
+      <button (click)="diaAnterior()">
+        <img src="/public/img/icono-flechIZQ.svg" alt="Día anterior" />
+      </button>
+
+      <h2>{{ textoFecha() }}</h2>
+
+      <button (click)="diaSiguiente()">
+        <img src="/public/img/icono.fechDERCH.svg" alt="Día siguiente" />
+      </button>
+    </div>
+
+    <div class="bloques">
+      @for (franja of franjas; track franja.inicio) {
+        <app-actividad-card
+          [horaInicio]="franja.inicio"
+          [horaFin]="franja.fin"
+          [actividad]="obtenerActividad(franja.inicio)"
+          (eliminar)="borrarActividad($event)"
+        />
+      }
+    </div>
+  </div>
+</div>

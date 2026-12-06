@@ -1,0 +1,46 @@
+.pagina-actividades {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 28px 32px;
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.barra-fecha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.barra-fecha h2 {
+  margin: 0;
+  font-family: monospace;
+  font-size: 28px;
+  font-weight: normal;
+  color: #6b6b6b;
+}
+
+.barra-fecha button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.barra-fecha img {
+  width: 28px;
+  height: 28px;
+}
+
+.bloques {
+  display: flex;
+  flex-direction: column;
+}
