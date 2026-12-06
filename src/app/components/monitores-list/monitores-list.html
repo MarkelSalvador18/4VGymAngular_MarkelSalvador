@@ -1,1 +1,32 @@
-<p>monitores-list works!</p>
+<div class="monitors-page">
+  <div class="top-bar">
+    <div class="search-box">
+      <img src="/img/icono-lupa.svg" alt="Buscar" />
+      <input #cajaBuscar type="text" (input)="buscarMonitor(cajaBuscar.value)" />
+    </div>
+
+    <button class="add-btn" (click)="abrirPopupNuevo()">
+      <img src="/public/img/icono-sumar.svg" alt="Añadir" />
+    </button>
+  </div>
+
+  <div class="carousel-container">
+    <button class="arrow-btn" (click)="anterior()">
+      <img src="/public/img/icono-flechIZQ.svg" alt="Anterior" />
+    </button>
+
+    <div class="cards-list">
+  @for (mon of mostrarMonitores(); track mon.id) {
+    <app-monitor-card
+      [recibirMonitor]="mon"
+      (eliminar)="borrarMonitor($event)"
+      (editar)="abrirPopupEditar($event)"
+    />
+  }
+</div>
+
+    <button class="arrow-btn" (click)="siguiente()">
+      <img src="/public/img/icono.fechDERCH.svg" alt="Siguiente" />
+    </button>
+  </div>
+</div>

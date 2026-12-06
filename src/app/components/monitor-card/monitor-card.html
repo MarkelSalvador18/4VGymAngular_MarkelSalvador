@@ -1,1 +1,21 @@
-<p>monitor-card works!</p>
+<div class="monitor-card">
+  <div class="card-actions">
+    <button type="button" class="icon-btn" (click)="borrarMon()">
+     <img src="/public/img/basura.svg" alt="basura">
+    </button>
+
+    <button type="button" class="icon-btn" (click)="editarMon()">
+      <img src="/public/img/icono-lapiz.svg" alt="lapiz">
+    </button>
+  </div>
+
+  <div class="avatar-container">
+    <img src="/public/img/icono-personita.svg" alt="usuario">
+  </div>
+
+  <div class="monitor-info">
+    <p class="monitor-name">{{ recibirMonitor()?.name }}</p>
+    <p class="monitor-email">{{ recibirMonitor()?.email }}</p>
+    <p class="monitor-phone">{{ recibirMonitor()?.phone }}</p>
+  </div>
+</div>
