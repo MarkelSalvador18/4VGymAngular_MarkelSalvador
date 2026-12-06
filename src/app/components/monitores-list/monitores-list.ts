@@ -93,7 +93,4 @@ export class MonitoresList {
     this.monServicio.getMonitores();
     this.mostrarPopup = false;
   }
-
-  
-
 }

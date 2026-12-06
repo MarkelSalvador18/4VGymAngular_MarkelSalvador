@@ -1,0 +1,106 @@
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.horas {
+  width: 55px;
+  text-align: right;
+}
+
+.horas p {
+  margin: 2px 0;
+  font-size: 17px;
+  color: #111111;
+}
+
+.ocupada {
+  background-color: #d6d6d6;
+  width: 430px;
+  height: 115px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.monitores {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.monitores div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.monitores img {
+  width: 44px;
+  height: 44px;
+}
+
+.monitores p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #d15858;
+  text-align: center;
+}
+
+.icono-tipo {
+  width: 58px;
+  height: 58px;
+  margin-left: auto;
+  margin-right: 28px;
+}
+
+.botones {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.botones button,
+.libre button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.botones img {
+  width: 18px;
+  height: 18px;
+}
+
+.libre {
+  background-color: #267832;
+  width: 430px;
+  height: 115px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.libre p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.libre button {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+
+.libre img {
+  width: 28px;
+  height: 28px;
+}

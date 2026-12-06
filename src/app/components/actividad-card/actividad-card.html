@@ -1,1 +1,41 @@
-<p>actividad-card works!</p>
+<div class="fila">
+  <div class="horas">
+    <p>{{ horaInicio() }}</p>
+    <p>{{ horaFin() }}</p>
+  </div>
+
+  @if (actividad()) {
+    <div class="ocupada">
+      <div class="monitores">
+        @for (mon of actividad()!.monitores; track mon.id) {
+          <div>
+            <img src="/img/TU_ICONO_USUARIO.svg" alt="Monitor" />
+            <p>{{ mon.name }}</p>
+          </div>
+        }
+      </div>
+
+      @if (actividad()!.activity_type.name === 'Spinning') {
+        <img class="icono-tipo" src="/img/TU_ICONO_SPINNING.svg" alt="Spinning" />
+      } @else {
+        <img class="icono-tipo" src="/img/TU_ICONO_BODYPUMP.svg" alt="BodyPump" />
+      }
+
+      <div class="botones">
+        <button (click)="onEliminar()">
+          <img src="/public/img/icono-basura.svg" alt="Eliminar" />
+        </button>
+        <button (click)="onEditar()">
+          <img src="/public/img/icono-lapiz.svg" alt="Editar" />
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="libre">
+      <p>FREE</p>
+      <button (click)="onCrear()">
+        <img src="/public/img/icono-sumar.svg" alt="Añadir" />
+      </button>
+    </div>
+  }
+</div>

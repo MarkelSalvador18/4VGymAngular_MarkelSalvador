@@ -12,7 +12,9 @@ export class MonitorPopup implements OnInit{
   nombre: string = "";
   email: string = "";
   telefono: string = "";
+  
   monitorEditar = input<MonitorModel | null>(null);
+
   guardar = output<MonitorModel>();
   cerrar = output<void>();
   

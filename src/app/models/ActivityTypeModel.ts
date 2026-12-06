@@ -1,9 +1,9 @@
 export class ActivitiyTypeModel {
     
   constructor(
-    private id: number,
-    private name: string,
-    private numberMonitors: number,
+    public id: number,
+    public name: string,
+    public numberMonitors: number,
     
   ) {}
     
