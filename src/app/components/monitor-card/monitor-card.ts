@@ -14,14 +14,14 @@ export class MonitorCard {
   eliminar = output<number>();
   editar = output<MonitorModel>();
 
-  onEliminar() {
+  borrarMon() {
     let mon = this.recibirMonitor();
     if (mon && mon.id !== undefined) {
       this.eliminar.emit(mon.id);
     }
   }
 
-  onEditar() {
+  editarMon() {
     let mon = this.recibirMonitor();
     if (mon) {
       this.editar.emit(mon);

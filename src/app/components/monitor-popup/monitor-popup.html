@@ -1,1 +1,37 @@
-<p>monitor-popup works!</p>
+<div class="popup-overlay">
+  <div class="popup-box">
+    <div class="popup-avatar">
+      <img src="/public/img/icono-personita.svg" alt="Monitor" />
+    </div>
+
+    <input
+      #inNombre
+      type="text"
+      placeholder="Nombre"
+      [value]="nombre"
+    />
+
+    <input
+      #inEmail
+      type="email"
+      placeholder="Email"
+      [value]="email"
+    />
+
+    <input
+      #inTel
+      type="tel"
+      placeholder="Telefono"
+      [value]="telefono"
+    />
+
+    <div class="popup-buttons">
+      <button (click)="aceptar(inNombre.value, inEmail.value, inTel.value)">
+        ACEPTAR
+      </button>
+      <button (click)="cancelar()">
+        CANCELAR
+      </button>
+    </div>
+  </div>
+</div>
