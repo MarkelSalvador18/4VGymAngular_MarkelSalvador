@@ -28,5 +28,12 @@
     <button class="arrow-btn" (click)="siguiente()">
       <img src="/public/img/icono.fechDERCH.svg" alt="Siguiente" />
     </button>
+    @if (mostrarPopup) {
+      <app-monitor-popup [monitorEditar]="monitorSeleccionado"
+      (guardar)="guardarMonitor($event)"
+      (cerrar)="cerrarPopup()"
+      ></app-monitor-popup>
+    }
+
   </div>
 </div>

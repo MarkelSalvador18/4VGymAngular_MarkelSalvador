@@ -1,0 +1,59 @@
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.popup-box {
+  background-color: #ffffff;
+  width: 580px;
+  padding: 48px 40px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.popup-avatar img {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 8px;
+}
+
+.popup-box input {
+  width: 340px;
+  padding: 11px 20px;
+  background-color: #d6d6d6;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #1f1f1f;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.popup-box input::placeholder {
+  color: #222222;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 36px;
+  margin-top: 20px;
+}
+
+.popup-buttons button {
+  background-color: #d15858;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 36px;
+  font-size: 16px;
+  cursor: pointer;
+}

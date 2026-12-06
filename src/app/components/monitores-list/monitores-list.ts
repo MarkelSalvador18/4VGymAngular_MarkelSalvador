@@ -4,9 +4,10 @@ import { ActividadesService } from '../../services/actividades-service';
 import { MonitorModel } from '../../models/MonitorModel';
 import { filter } from 'rxjs';
 import { MonitorCard } from '../monitor-card/monitor-card';
+import { MonitorPopup } from '../monitor-popup/monitor-popup';
 
 @Component({
-  imports: [MonitorCard],
+  imports: [MonitorCard, MonitorPopup],
   selector: 'app-monitores-list',
   styleUrl: './monitores-list.scss',
   templateUrl: './monitores-list.html',
@@ -53,17 +54,6 @@ export class MonitoresList {
    }
 
   }
-  
-  abrirPopupNuevo() {
-    this.monitorSeleccionado = null;
-    this.mostrarPopup = true;
-  }
-
-  abrirPopupEditar(mon: MonitorModel) {
-    this.monitorSeleccionado = null;
-    this.mostrarPopup = true;
-  }
-
   anterior() {
     if (this.numeroDeMonitor > 0) {
       this.numeroDeMonitor = this.numeroDeMonitor -1;
@@ -75,5 +65,35 @@ export class MonitoresList {
       this.numeroDeMonitor = this.numeroDeMonitor +1;
     }
   }
+  
+  abrirPopupNuevo() {
+    this.monitorSeleccionado = null;
+    this.mostrarPopup = true;
+  }
+
+  abrirPopupEditar(mon: MonitorModel) {
+    this.monitorSeleccionado = null;
+    this.mostrarPopup = true;
+  }
+
+  cerrarPopup() {
+    this.mostrarPopup = false;
+  }
+
+  guardarMonitor(mon: MonitorModel) {
+    if (this.monitorSeleccionado == null) {
+      this.monServicio.nuevoMonitor(mon);
+    } else {
+      this.monServicio.actualizarMonitor(
+        this.monitorSeleccionado.id, 
+        mon.name, 
+        mon.email, 
+        mon.phone);
+    }
+    this.monServicio.getMonitores();
+    this.mostrarPopup = false;
+  }
+
+  
 
 }
