@@ -1,0 +1,32 @@
+<div class="popup-overlay">
+    <div class="popup-box">
+        <select #selTipo class="select-tipo" (change)="cambiarTipo(selTipo.value)">
+            <option value="0" [selected]="tipoElegidoId === 0">Tipo Actividad</option>
+            @for (tipo of tiposActividad; track tipo.id) {
+            <option [value]="tipo.id" [selected]="tipo.id === tipoElegidoId">
+                {{ tipo.name }}
+            </option>
+            }
+        </select>
+
+        <div class="lista-selects">
+            @for (monId of monitoresElegidos; track $index) {
+            <select #selMon (change)="cambiarMonitor($index, selMon.value)">
+                <option value="0" [selected]="monId === 0">
+                    Monitor {{ $index + 1 }}
+                </option>
+                @for (mon of listaMonitores; track mon.id) {
+                <option [value]="mon.id" [selected]="mon.id === monId">
+                    {{ mon.name }}
+                </option>
+                }
+            </select>
+            }
+        </div>
+
+        <div class="popup-buttons">
+            <button (click)="aceptar()">ACEPTAR</button>
+            <button (click)="cancelar()">CANCELAR</button>
+        </div>
+    </div>
+</div>

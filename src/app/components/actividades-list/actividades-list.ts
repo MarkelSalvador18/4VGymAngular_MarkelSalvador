@@ -2,9 +2,12 @@ import { Component } from '@angular/core';
 import { ActividadCard } from '../actividad-card/actividad-card';
 import { ActividadesService } from '../../services/actividades-service';
 import { Calendario } from '../calendario/calendario';
+import { ActividadPopup } from '../actividad-popup/actividad-popup';
+import { ActivityModel } from '../../models/AcitivityModel';
+import { ActivityNewModel } from '../../models/ActivityNewModel';
 
 @Component({
-  imports: [ActividadCard, Calendario],
+  imports: [ActividadCard, Calendario, ActividadPopup],
   selector: 'app-actividades-list',
   styleUrl: './actividades-list.scss',
   templateUrl: './actividades-list.html',
@@ -17,6 +20,11 @@ export class ActividadesList {
     { inicio: '13:30', fin: '15:00' },
     { inicio: '17:30', fin: '19:00' },
   ];
+
+  mostrarPopup = false;
+  actividadSeleccionada: ActivityModel | null = null;
+  franjaSeleccionada = { inicio: '', fin: ''};
+
 
   constructor(private actividadServicio: ActividadesService) {}
 
@@ -68,4 +76,41 @@ export class ActividadesList {
   borrarActividad(id: number) {
     this.actividadServicio.borrarActividad(id);
   }
+
+  abrirCrear(franja: { inicio: string, fin: string}) {
+    this.franjaSeleccionada = franja;
+    this.actividadSeleccionada = null;
+    this.mostrarPopup = true;
+  }
+
+  abrirEditar(act: ActivityModel) {
+    this.actividadSeleccionada = act;
+    this.mostrarPopup = true;
+  }
+
+  cerrarPopup() {
+    this.mostrarPopup = false;
+  }
+
+  guardarActividad(datos: { tipoId: number; monitoresId: number[] }) {
+  if (this.actividadSeleccionada === null) {
+    let inicio = `${this.obtenerFechaIso()}T${this.franjaSeleccionada.inicio}:00`;
+    let fin = `${this.obtenerFechaIso()}T${this.franjaSeleccionada.fin}:00`;
+
+    let nueva = new ActivityNewModel(0, datos.tipoId, datos.monitoresId, inicio, fin);
+    this.actividadServicio.aniadirActividad(nueva);
+  } else {
+    let editada = new ActivityNewModel(
+      this.actividadSeleccionada.id,
+      datos.tipoId,
+      datos.monitoresId,
+      this.actividadSeleccionada.date_start,
+      this.actividadSeleccionada.date_end
+    );
+    this.actividadServicio.actualizarActividad(this.actividadSeleccionada.id, editada);
+  }
+
+  this.mostrarPopup = false;
+}
+
 }
