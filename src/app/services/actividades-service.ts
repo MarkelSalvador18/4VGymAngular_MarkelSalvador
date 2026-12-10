@@ -1,12 +1,13 @@
-import { Injectable, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { Injectable} from '@angular/core';
 import { ActivitiyTypeModel } from '../models/ActivityTypeModel';
 import { ActivityModel } from '../models/AcitivityModel';
 import { MonitorService } from './monitor-service';
 import { MonitorModel } from '../models/MonitorModel';
 import { ActivityNewModel } from '../models/ActivityNewModel';
-import { N } from '@angular/cdk/keycodes';
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+})
 export class ActividadesService {
 
     listaActivity: ActivityModel[] = [];
