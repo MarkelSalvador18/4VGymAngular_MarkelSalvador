@@ -1,7 +1,7 @@
 export class ApiError {
 
     constructor(
-        private codigo: number,
-        private descripcion: string
+        public codigo: number,
+        public descripcion: string
     ) {}
 }

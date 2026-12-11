@@ -34,6 +34,11 @@ router.post('/', (req, res) => {
     .map(id => monitors.find(m => m.id == id))
     .filter(Boolean);
 
+  const existingIndex = activities.findIndex(a => a.date_start === body.date_start);
+  if (existingIndex !== -1) {
+    activities.splice(existingIndex, 1);
+  }
+
   const maxId = activities.reduce((max, a) => (a.id > max ? a.id : max), 0);
   const newActivity = {
     id: maxId + 1,

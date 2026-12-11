@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { ActividadCard } from '../actividad-card/actividad-card';
 import { ActividadesService } from '../../services/actividades-service';
 import { Calendario } from '../calendario/calendario';
@@ -23,10 +23,16 @@ export class ActividadesList {
 
   mostrarPopup = false;
   actividadSeleccionada: ActivityModel | null = null;
-  franjaSeleccionada = { inicio: '', fin: ''};
+  franjaSeleccionada = { inicio: '', fin: '' };
 
-
-  constructor(private actividadServicio: ActividadesService) {}
+  constructor(
+    private actividadServicio: ActividadesService,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.actividadServicio.cargarActividades().subscribe(() => {
+      this.cdr.detectChanges();
+    });
+  }
 
   diaAnterior() {
     let fechaNueva = new Date(this.fechaActual);
@@ -74,10 +80,12 @@ export class ActividadesList {
   }
 
   borrarActividad(id: number) {
-    this.actividadServicio.borrarActividad(id);
+    this.actividadServicio.borrarActividad(id).subscribe(() => {
+      this.cdr.detectChanges();
+    });
   }
 
-  abrirCrear(franja: { inicio: string, fin: string}) {
+  abrirCrear(franja: { inicio: string; fin: string }) {
     this.franjaSeleccionada = franja;
     this.actividadSeleccionada = null;
     this.mostrarPopup = true;
@@ -93,24 +101,29 @@ export class ActividadesList {
   }
 
   guardarActividad(datos: { tipoId: number; monitoresId: number[] }) {
-  if (this.actividadSeleccionada === null) {
-    let inicio = `${this.obtenerFechaIso()}T${this.franjaSeleccionada.inicio}:00`;
-    let fin = `${this.obtenerFechaIso()}T${this.franjaSeleccionada.fin}:00`;
+    if (this.actividadSeleccionada === null) {
+      let inicio = `${this.obtenerFechaIso()}T${this.franjaSeleccionada.inicio}:00`;
+      let fin = `${this.obtenerFechaIso()}T${this.franjaSeleccionada.fin}:00`;
 
-    let nueva = new ActivityNewModel(0, datos.tipoId, datos.monitoresId, inicio, fin);
-    this.actividadServicio.aniadirActividad(nueva);
-  } else {
-    let editada = new ActivityNewModel(
-      this.actividadSeleccionada.id,
-      datos.tipoId,
-      datos.monitoresId,
-      this.actividadSeleccionada.date_start,
-      this.actividadSeleccionada.date_end
-    );
-    this.actividadServicio.actualizarActividad(this.actividadSeleccionada.id, editada);
+      let nueva = new ActivityNewModel(0, datos.tipoId, datos.monitoresId, inicio, fin);
+      this.actividadServicio.aniadirActividad(nueva).subscribe(() => {
+        this.mostrarPopup = false;
+        this.cdr.detectChanges();
+      });
+    } else {
+      let editada = new ActivityNewModel(
+        this.actividadSeleccionada.id,
+        datos.tipoId,
+        datos.monitoresId,
+        this.actividadSeleccionada.date_start,
+        this.actividadSeleccionada.date_end
+      );
+      this.actividadServicio
+        .actualizarActividad(this.actividadSeleccionada.id, editada)
+        .subscribe(() => {
+          this.mostrarPopup = false;
+          this.cdr.detectChanges();
+        });
+    }
   }
-
-  this.mostrarPopup = false;
-}
-
 }

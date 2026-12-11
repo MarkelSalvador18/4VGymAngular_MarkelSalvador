@@ -28,7 +28,7 @@ export class MonitoresList {
 
   filtrarMonitores() {
     let monitoresEncontrados: MonitorModel[] = [];
-    for (let mon of this.monitores) {
+    for (let mon of this.monServicio.getMonitores()) {
       if (mon.name.toLowerCase().includes(this.buscarMon.toLocaleLowerCase())) {
         monitoresEncontrados.push(mon);
       }
