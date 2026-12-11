@@ -19,8 +19,8 @@ export class MonitoresList {
   mostrarPopup: boolean = false;
   monitorSeleccionado: MonitorModel | null = null;
 
-  constructor(private monServicio: MonitorService, private actividadServicio: ActividadesService){
-    
+  constructor(private monServicio: MonitorService, private actividadServicio: ActividadesService) {
+
     this.monitores = this.monServicio.getMonitores();
     this.buscarMon = "";
     this.numeroDeMonitor = 0;
@@ -34,10 +34,10 @@ export class MonitoresList {
       }
     }
     return monitoresEncontrados;
-  } 
-  
+  }
+
   mostrarMonitores() {
-  return this.filtrarMonitores().slice(this.numeroDeMonitor, this.numeroDeMonitor +3);
+    return this.filtrarMonitores().slice(this.numeroDeMonitor, this.numeroDeMonitor + 3);
   }
 
   buscarMonitor(texto: string) {
@@ -46,26 +46,26 @@ export class MonitoresList {
   }
 
   borrarMonitor(id: number) {
-   if (this.actividadServicio.monitorAsignado(id) == true) {
+    if (this.actividadServicio.monitorAsignado(id) == true) {
       alert("No se puede borrar porque tiene actividades asignadas");
-   } else {
-    this.monServicio.eliminarMonitor(id);
-    this.monitores = this.monServicio.getMonitores();
-   }
+    } else {
+      this.monServicio.eliminarMonitor(id);
+      this.monitores = this.monServicio.getMonitores();
+    }
 
   }
   anterior() {
     if (this.numeroDeMonitor > 0) {
-      this.numeroDeMonitor = this.numeroDeMonitor -1;
+      this.numeroDeMonitor = this.numeroDeMonitor - 1;
     }
   }
 
   siguiente() {
-    if (this.numeroDeMonitor +3 < this.filtrarMonitores().length) {
-      this.numeroDeMonitor = this.numeroDeMonitor +1;
+    if (this.numeroDeMonitor + 3 < this.filtrarMonitores().length) {
+      this.numeroDeMonitor = this.numeroDeMonitor + 1;
     }
   }
-  
+
   abrirPopupNuevo() {
     this.monitorSeleccionado = null;
     this.mostrarPopup = true;
@@ -85,10 +85,12 @@ export class MonitoresList {
       this.monServicio.nuevoMonitor(mon);
     } else {
       this.monServicio.actualizarMonitor(
-        this.monitorSeleccionado.id, 
-        mon.name, 
-        mon.email, 
-        mon.phone);
+        this.monitorSeleccionado.id,
+        mon.name,
+        mon.email,
+        mon.phone,
+        mon.photo ?? ''
+      );
     }
     this.monitores = this.monServicio.getMonitores();
     this.mostrarPopup = false;

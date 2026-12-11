@@ -45,8 +45,8 @@ export class MonitorService {
         });
     }
 
-    actualizarMonitor(id: number, name: string, email: string, phone: string) {
-        const body = { name, email, phone, photo: '' };
+    actualizarMonitor(id: number, name: string, email: string, phone: string, photo: string = '') {
+        const body = { name, email, phone, photo };
 
         this.http.put<any>(`${this.apiUrl}/${id}`, body).subscribe(() => {
             this.cargarMonitores();

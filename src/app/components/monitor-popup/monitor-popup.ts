@@ -12,6 +12,9 @@ export class MonitorPopup implements OnInit {
   nombre: string = "";
   email: string = "";
   telefono: string = "";
+  fotoUrl: string = "";
+  
+  mostrarCampoUrl: boolean = false;
 
   monitorEditar = input<MonitorModel | null>(null);
 
@@ -22,6 +25,13 @@ export class MonitorPopup implements OnInit {
     if (!nombre.trim() || !email.trim() || !telefono.trim()) {
       alert("Rellena todos los campos");
       return;
+    }
+
+    if (this.mostrarCampoUrl == true) {
+      if (!/^https?:\/\/.+\..+/.test(this.fotoUrl.trim())) {
+        alert('Introduce una URL válida (http://... o https://...)');
+        return;
+      }
     }
 
     //Con esto consigo validar que se metan teléfonos correctos
@@ -42,7 +52,7 @@ export class MonitorPopup implements OnInit {
       nombre,
       email,
       telefono,
-      this.monitorEditar()?.photo ?? '');
+      this.fotoUrl.trim());
 
     this.guardar.emit(monitorGuardado);
   }
@@ -57,7 +67,20 @@ export class MonitorPopup implements OnInit {
       this.nombre = mon.name;
       this.email = mon.email;
       this.telefono = mon.phone;
+      if(mon.photo) {
+        this.fotoUrl = mon.photo;
+        this.mostrarCampoUrl = true;
+      }
     }
+  }
+
+  abrirCampoUrl() {
+    this.mostrarCampoUrl = true;
+  }
+
+  quitarCampoUrl() {
+    this.fotoUrl = "";
+    this.mostrarCampoUrl = false;
   }
 
 

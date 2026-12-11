@@ -1,7 +1,10 @@
 <div class="popup-overlay">
   <div class="popup-box">
     <div class="popup-avatar">
-      <img src="/img/icono-personita.svg" alt="Monitor" />
+      <img class="img-usuario" src="/img/icono-personita.svg" alt="Monitor" />
+      <button class="btn-mas-url" (click)="abrirCampoUrl()">
+        <img src="/img/icono-sumar.svg" alt="Añadir URL" />
+      </button>
     </div>
 
     <input
@@ -20,11 +23,26 @@
 
     <input
       #inTel
-      type="tel" 
+      type="tel"
       maxlength="9"
       placeholder="Telefono"
       [value]="telefono"
     />
+
+    @if (mostrarCampoUrl) {
+      <div class="fila-url">
+        <input
+          #inFoto
+          type="url"
+          placeholder="URL Foto (https://...)"
+          [value]="fotoUrl"
+          (input)="fotoUrl = inFoto.value"
+        />
+        <button class="btn-quitar-url" (click)="quitarCampoUrl()">
+          <img src="/img/icono-basura.svg" alt="Quitar URL" />
+        </button>
+      </div>
+    }
 
     <div class="popup-buttons">
       <button (click)="aceptar(inNombre.value, inEmail.value, inTel.value)">

@@ -1,7 +1,7 @@
 <div class="monitor-card">
   <div class="card-actions">
     <button type="button" class="icon-btn" (click)="borrarMon()">
-     <img src="/img/icono-basura.svg" alt="basura">
+      <img src="/img/icono-basura.svg" alt="basura">
     </button>
 
     <button type="button" class="icon-btn" (click)="editarMon()">
@@ -10,7 +10,11 @@
   </div>
 
   <div class="avatar-container">
-    <img src="/img/icono-personita.svg" alt="usuario">
+    @if (recibirMonitor()?.photo) {
+    <img class="foto-real" [src]="recibirMonitor()!.photo" alt="Foto monitor" />
+    } @else {
+    <img src="/img/icono-personita.svg" alt="Monitor" />
+    }
   </div>
 
   <div class="monitor-info">
