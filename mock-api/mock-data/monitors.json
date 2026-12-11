@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "markel",
+    "email": "markel@gmail.com",
+    "phone": "611222333",
+    "photo": ""
+  },
+  {
+    "id": 2,
+    "name": "aitor",
+    "email": "aitor@gmail.com",
+    "phone": "622333444",
+    "photo": ""
+  },
+  {
+    "id": 3,
+    "name": "anne",
+    "email": "anne@gmail.com",
+    "phone": "633444555",
+    "photo": ""
+  },
+  {
+    "id": 4,
+    "name": "claudiu",
+    "email": "claudiu@gmail.com",
+    "phone": "644555666",
+    "photo": ""
+  }
+]
