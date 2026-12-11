@@ -24,8 +24,17 @@
           [horaFin]="franja.fin"
           [actividad]="obtenerActividad(franja.inicio)"
           (eliminar)="borrarActividad($event)"
+          (crear)="abrirCrear(franja)"
+          (editar)="abrirEditar($event)"
         />
       }
     </div>
   </div>
+
+  @if (mostrarPopup) {
+    <app-actividad-popup [actividadesEditar]="actividadSeleccionada"
+    (guardar)="guardarActividad($event)"
+    (cerrar)="cerrarPopup()">
+    </app-actividad-popup>
+  }
 </div>

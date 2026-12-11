@@ -14,7 +14,7 @@ export class Calendario {
 
   fechaActiva = input<Date>(new Date());
   aplicarFecha = output<Date>();
-  fechaTemporal: Date = new Date('2026-12-07T00:00:00');
+  fechaTemporal: Date = new Date();
 
   onApply() {
     this.aplicarFecha.emit(this.fechaTemporal);

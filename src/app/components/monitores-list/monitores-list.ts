@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { MonitorService } from '../../services/monitor-service';
 import { ActividadesService } from '../../services/actividades-service';
 import { MonitorModel } from '../../models/MonitorModel';
-import { filter } from 'rxjs';
 import { MonitorCard } from '../monitor-card/monitor-card';
 import { MonitorPopup } from '../monitor-popup/monitor-popup';
 
@@ -42,6 +41,7 @@ export class MonitoresList {
   }
 
   buscarMonitor(texto: string) {
+    this.buscarMon = texto;
     this.numeroDeMonitor = 0;
   }
 
@@ -72,7 +72,7 @@ export class MonitoresList {
   }
 
   abrirPopupEditar(mon: MonitorModel) {
-    this.monitorSeleccionado = null;
+    this.monitorSeleccionado = mon;
     this.mostrarPopup = true;
   }
 
@@ -90,7 +90,7 @@ export class MonitoresList {
         mon.email, 
         mon.phone);
     }
-    this.monServicio.getMonitores();
+    this.monitores = this.monServicio.getMonitores();
     this.mostrarPopup = false;
   }
 }

@@ -1,0 +1,90 @@
+.monitors-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.top-bar {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 56px;
+}
+
+.search-box {
+  width: 520px;
+  height: 44px;
+  background-color: #d6d6d6;
+  border: 1px solid #cda4a4;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.search-box img {
+  width: 20px;
+  height: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #1f1f1f;
+}
+
+.add-btn {
+  position: absolute;
+  right: 16px;
+  top: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.add-btn img {
+  width: 56px;
+  height: 56px;
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.cards-list {
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+}
+
+.arrow-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-btn img {
+  width: 32px;
+  height: 32px;
+}

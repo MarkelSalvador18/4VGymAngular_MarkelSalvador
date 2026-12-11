@@ -13,7 +13,7 @@ import { ActivityNewModel } from '../../models/ActivityNewModel';
   templateUrl: './actividades-list.html',
 })
 export class ActividadesList {
-  fechaActual = new Date('2023-12-07T00:00:00');
+  fechaActual = new Date();
 
   franjas = [
     { inicio: '10:00', fin: '11:30' },

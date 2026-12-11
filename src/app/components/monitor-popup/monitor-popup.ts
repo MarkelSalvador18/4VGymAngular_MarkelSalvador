@@ -19,10 +19,21 @@ export class MonitorPopup implements OnInit{
   cerrar = output<void>();
   
   aceptar(nombre: string, email: string, telefono: string) {
-    if (nombre.trim() || email.trim() || telefono.trim()){
+    if (!nombre.trim() || !email.trim() || !telefono.trim()){
       alert("Rellena todos los campos");
       return;
     } 
+
+    //Con esto consigo validar que se metan teléfonos correctos
+    if (!/^[67]\d{8}$/.test(telefono.trim())) {
+      alert('El teléfono debe tener 9 dígitos y empezar por 6 o 7');
+      return;
+    }
+
+    //Con esto consigo validar que se metan emails correctos
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      alert('Introduce un email válido (ejemplo: nombre@correo.com)');
+    }
 
     let monitorGuardado =new MonitorModel(
       this.monitorEditar()?.id ?? 0, 
