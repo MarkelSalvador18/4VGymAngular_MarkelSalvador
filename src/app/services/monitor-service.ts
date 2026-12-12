@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { MonitorModel } from '../models/MonitorModel';
 import { HttpClient } from '@angular/common/http';
+import { ApiError } from '../models/ApiError';
 
 @Injectable({
     providedIn: 'root',
@@ -54,8 +55,14 @@ export class MonitorService {
     }
 
     eliminarMonitor(id: number): void {
-        this.http.delete<any>(`${this.apiUrl}/${id}`).subscribe(() => {
-            this.cargarMonitores();
+        this.http.delete<any>(`${this.apiUrl}/${id}`).subscribe({
+            next: () => {
+                this.cargarMonitores();
+            },
+            error: (err) => {
+                const errorApi: ApiError = err.error;
+                alert(`Error ${errorApi.codigo}: ${errorApi.descripcion}`);
+            },
         });
     }
 }
