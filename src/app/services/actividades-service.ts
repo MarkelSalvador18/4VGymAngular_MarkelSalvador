@@ -72,6 +72,7 @@ export class ActividadesService {
     );
   }
 
+  //Impide borrar monitores que ya tengan una actividad asignada
   monitorAsignado(monitorId: number): boolean {
     return this.listaActivity.some((actividad) =>
       actividad.monitores.some((mon) => mon.id == monitorId)
@@ -97,6 +98,7 @@ export class ActividadesService {
       .pipe(switchMap(() => this.cargarActividades()));
   }
 
+  //Espera a que guarde en la Mock API y recargar la lista actualizada
   actualizarActividad(id: number, editada: ActivityNewModel): Observable<any[]> {
     const body = {
       activity_type_id: editada.activity_type_id,

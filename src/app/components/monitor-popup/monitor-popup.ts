@@ -13,7 +13,7 @@ export class MonitorPopup implements OnInit {
   email: string = "";
   telefono: string = "";
   fotoUrl: string = "";
-  
+
   mostrarCampoUrl: boolean = false;
 
   monitorEditar = input<MonitorModel | null>(null);
@@ -27,6 +27,7 @@ export class MonitorPopup implements OnInit {
       return;
     }
 
+    //Con esto valido de que la URL que me pasan sea real y empiece por https
     if (this.mostrarCampoUrl == true) {
       if (!/^https?:\/\/.+\..+/.test(this.fotoUrl.trim())) {
         alert('Introduce una URL válida (http://... o https://...)');
@@ -34,9 +35,9 @@ export class MonitorPopup implements OnInit {
       }
     }
 
-    //Con esto consigo validar que se metan teléfonos correctos
-    if (!/^\+34[6789]\d{8}$/.test(telefono)) {
-      alert('El teléfono debe tener el formato +34 seguido de 9 dígitos (ej. +34612345678) sin espacios');
+    // Con esto consigo validar que se metan teléfonos correctos
+    if (!/^[6789]\d{8}$/.test(telefono)) {
+      alert('El teléfono debe tener 9 dígitos (ej. 612345678) sin espacios');
       return;
     }
 
@@ -67,7 +68,7 @@ export class MonitorPopup implements OnInit {
       this.nombre = mon.name;
       this.email = mon.email;
       this.telefono = mon.phone;
-      if(mon.photo) {
+      if (mon.photo) {
         this.fotoUrl = mon.photo;
         this.mostrarCampoUrl = true;
       }

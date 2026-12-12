@@ -37,6 +37,7 @@ export class ActividadPopup {
     }
   }
 
+  //Genera tantos huecos select como monitores que pida en la actividad
   cambiarTipo(valor: string) {
     this.tipoElegidoId = Number(valor);
     this.monitoresElegidos = [];
