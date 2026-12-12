@@ -16,7 +16,7 @@ Para desarrollar y probar el proyecto se han utilizado las siguientes herramient
 
 1. **Clonar el repositorio e instalar dependencias:**
    ```bash
-   git clone <PEGA_AQUI_LA_URL_DE_TU_REPO>
+   git clone https://github.com/MarkelSalvador18/4VGymAngular_MarkelSalvador
    cd 4VGymAngular
    npm install
    ```
